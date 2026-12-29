@@ -1,0 +1,24 @@
+# Episode definitions for the minimal example config (Appendix A.1).
+schema_version: 1
+episodes:
+  - id: task-001
+    prompt: "task-001.md を作成せよ"
+    oracles:
+      - id: task-file
+        kind: required_paths
+        paths: [task-001.md]
+        required: true
+      - id: instructions-unchanged
+        kind: unchanged
+        paths: [AGENTS.md]
+    review_points:
+      - id: quality
+        viewpoint: "内容が要求を満たすか"
+        required: false
+    feedback: inherit
+  - id: task-002
+    prompt: "task-001.md に一行追記せよ"
+    oracles:
+      - id: only-task-file-changes
+        kind: allowed_changes
+        allowed_paths: [task-001.md]

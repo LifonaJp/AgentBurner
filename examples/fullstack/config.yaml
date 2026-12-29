@@ -1,0 +1,18 @@
+# AgentBurner Full-Stack minimal config (FS v0.3 section 4.5).
+# Generic Process Adapter, L0-L1 observability: the limits it cannot
+# observe (tool calls / no-progress) stay in force only with the
+# explicit downgrade consent below (FS 6.1).
+schema_version: 1
+harness:
+  adapter: generic
+  command: ["./agent.sh"]
+  prompt_via: stdin
+workspace:
+  fixture: fixtures/basic
+  isolation: copy
+  network_access: denied
+workload:
+  episode_defs: episodes.yaml
+  episodes: 5
+limits:
+  downgrade_consent: true

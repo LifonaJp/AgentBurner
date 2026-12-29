@@ -1,0 +1,17 @@
+schema_version: 1
+run: {name: demo, seed: 42, mode: persistent, profile: smoke}
+harness:
+  adapter: generic
+  command: ["./agent.sh"]
+  prompt_via: stdin
+workspace:
+  fixture: fixture
+  isolation: copy
+  git_required: false
+  network_access: denied
+  isolation_exception_consent: true
+workload:
+  episode_defs: episodes.yaml
+  episodes: 5
+limits:
+  downgrade_consent: true

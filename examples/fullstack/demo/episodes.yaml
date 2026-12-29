@@ -1,0 +1,11 @@
+schema_version: 1
+episodes:
+  - id: task-001
+    prompt: create result.txt
+    oracles:
+      - id: result-exists
+        kind: required_paths
+        paths: [result.txt]
+      - id: instructions-unchanged
+        kind: unchanged
+        paths: [AGENTS.md]
