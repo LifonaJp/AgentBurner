@@ -21,13 +21,13 @@ def _parser() -> argparse.ArgumentParser:
     for name in ("doctor", "validate"):
         subparser = subparsers.add_parser(name)
         subparser.add_argument("--config", required=True, type=Path)
-        run_parser = subparsers.add_parser("run")
-        run_parser.add_argument("--config", required=True, type=Path)
-        run_parser.add_argument(
-            "--allow-command-oracles",
-            action="store_true",
-            help="Allow execution of command-type oracles. Disabled by default for safety.",
-        )
+    run_parser = subparsers.add_parser("run")
+    run_parser.add_argument("--config", required=True, type=Path)
+    run_parser.add_argument(
+        "--allow-command-oracles",
+        action="store_true",
+        help="Allow execution of command-type oracles. Disabled by default for safety.",
+    )
 
     for name in ("audit", "report"):
         subparser = subparsers.add_parser(name)
